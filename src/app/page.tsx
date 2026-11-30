@@ -1,11 +1,8 @@
 import CoverRoom from "@/components/cover/CoverRoom";
 import Gate from "@/components/cover/Gate";
-import { hasAccess } from "@/lib/guard";
 
 // The deck cover, live: 2026, the IP STUDIOS mark and the line under it, over the hero's room.
-export default async function Cover({ searchParams }: { searchParams: Promise<{ k?: string }> }) {
-  const { k } = await searchParams;
-  const access = await hasAccess().catch(() => false);
+export default function Cover() {
   return (
     <main className="cover">
       <CoverRoom />
@@ -18,7 +15,7 @@ export default async function Cover({ searchParams }: { searchParams: Promise<{ 
           <span className="text-accent">IP</span> STUDIOS
         </h1>
         <p className="cover-sub">Monetizing IP and scaling internet trends</p>
-        <Gate linkToken={k} hasAccess={access} />
+        <Gate />
       </div>
       <p className="cover-foot">
         <b>IP</b>STUDIOS. ALL RIGHTS RESERVED.
